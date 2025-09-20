@@ -1,0 +1,32 @@
+.checksugar{
+    display: flex;
+    margin-top: 10px;
+    gap: 30px;
+    margin-left: 30px;
+}
+.checksize{
+    display: flex;
+    margin-top: 10px;
+    gap: 30px;
+    margin-left: 30px;
+}
+.brown-border {
+  border-color: brown !important;
+}
+.brown-text,
+.brown-text i {
+  color: brown !important; /* applies to both text and icons */
+}
+.brown-bg {
+  background-color: brown !important;   /* sets span background */
+  border-color: brown !important;       /* match border */
+}
+.brown-bg i {
+  color: white !important;             /* icon inside span stays white */
+}
+.row.align-items-stretch {
+  display: flex;
+  align-items: center; /* vertical alignment */
+  justify-content: center; /* horizontal centering */
+  min-height: 400px; /* prevent shrinking */
+}

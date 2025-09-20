@@ -1,0 +1,145 @@
+ 
+<form #deliveryForm="ngForm" (ngSubmit)="add()" novalidate>
+ 
+  <div class="container mt-4">
+    <div class="row align-items-stretch">
+      <!-- Image (Left) -->
+      <div class="col-md-5 d-flex">
+        <img src="assets/POSTER.png" alt="Delivery" class="img-fluid rounded shadow" />
+      </div>
+
+      <!-- Form (Right) -->
+      <div class="col-md-6 d-flex">
+        <div class="card p-4 shadow border-success border-2 w-100 h-100 brown-border brown-text">
+          <h4 class="mb-3 ">
+            <i class="bi bi-truck"></i> Order Here
+          </h4>
+          
+          <label>Choose your drink</label>
+          <div class="input-group mb-2 mt-2">
+            <select class="form-select" id="inputGroupSelect02" [(ngModel)]="selectedDrink" name="drink" required>
+              <option selected> </option>
+              <option value="Ice Latte">Ice Latte</option>
+              <option value="Americano">Americano</option>
+              <option value="Matcha Latte">Matcha Latte</option>
+              <option value="Moca">Moca</option>
+              <option value="Cappucino">Cappucino</option>
+              <option value="Hot Chocolate">Hot Chocolate</option>
+              <option value="Hot Latte">Hot Latte</option>
+              <option value="Hot green tea">Hot green tea</option>
+            </select>
+            <label class="input-group-text" for="inputGroupSelect02">Options</label>
+          </div>
+
+          <label>Sugar Level</label>
+          <div class="checksugar">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault1"
+              [(ngModel)]="sugarLevel" name="sugar" value="25%">
+              <label class="form-check-label" for="radioDefault1">
+                25%
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2"
+              [(ngModel)]="sugarLevel" name="sugar" value="50%">
+              <label class="form-check-label" for="radioDefault2">
+                50%
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2"
+              [(ngModel)]="sugarLevel" name="sugar" value="75%">
+              <label class="form-check-label" for="radioDefault2">
+                75%
+              </label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2"
+              [(ngModel)]="sugarLevel" name="sugar" value="100%">
+              <label class="form-check-label" for="radioDefault2">
+                100%
+              </label>
+            </div>
+          </div>
+
+          <label>Size</label>
+          <div class="checksize">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2"
+              [(ngModel)]="drinkSize" name="size" value="S">
+              <label class="form-check-label" for="radioDefault2">
+                S
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2"
+              [(ngModel)]="drinkSize" name="size" value="M">
+              <label class="form-check-label" for="radioDefault2">
+                M
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2"
+              [(ngModel)]="drinkSize" name="size" value="L">
+              <label class="form-check-label" for="radioDefault2">
+                L
+              </label>
+            </div>
+          </div><br>
+
+          <!-- Full Name -->
+          <div class="input-group my-2">
+            <span class="input-group-text brown-bg">
+              <i class="bi bi-person-fill text-white"></i>
+            </span>
+            <input name="name" #nameModel="ngModel" [(ngModel)]="name" required type="text" class="form-control"
+              placeholder="Enter your Customer Name" [class.is-invalid]="nameModel.invalid && nameModel.touched" />
+          </div>
+          <div *ngIf="nameModel.invalid && nameModel.touched" class="text-danger small">
+            Name is required.
+          </div>
+
+          <!-- Phone -->
+
+          <div class="input-group my-2">
+            <span class="input-group-text brown-bg">
+              <i class="bi bi-telephone-fill"></i>
+            </span>
+            <input name="phone" #phoneModel="ngModel" [(ngModel)]="phone" required type="text" class="form-control"
+              placeholder="Enter your Phone Number" [class.is-invalid]="phoneModel.invalid && phoneModel.touched" />
+          </div>
+          <div *ngIf="phoneModel.invalid && phoneModel.touched" class="text-danger small">
+            Phone is required.
+          </div>
+
+          <!-- Location -->
+          <div class="input-group my-2">
+            <span class="input-group-text brown-bg ">
+              <i class="bi bi-geo-alt-fill"></i>
+            </span>
+            <input name="location" #locationModel="ngModel" [(ngModel)]="location" required type="text"
+              class="form-control" placeholder="Enter your Location"
+              [class.is-invalid]="locationModel.invalid && locationModel.touched" />
+          </div>
+          <div *ngIf="locationModel.invalid && locationModel.touched" class="text-danger small">
+            Location is required.
+          </div>
+
+          <!-- Submit and Clear Buttons -->
+          <div class="d-flex gap-2 mt-3">
+            <button class="btn btn-success w-100" type="submit" [disabled]="deliveryForm.invalid">
+              <i class="bi bi-plus-circle-fill"></i> Add Delivery
+            </button>
+            <button class="btn btn-danger w-50" type="button" (click)="clearForm()">
+              <i class="bi bi-x-circle-fill"></i> Clear
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+</form>
+ 
